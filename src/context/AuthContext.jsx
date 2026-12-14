@@ -1,4 +1,7 @@
 import React, { createContext, useContext, useEffect, useState } from 'react'
+import api from '../api/axios';
+
+
 
 const AuthContext = createContext(null);
 
@@ -32,12 +35,12 @@ export function AuthProvider({children}) {
     }
 
     async function login(username , password) {
-        const {data} = await api.post('api/auth/login' , {username , password});
+        const {data} = await api.post('/api/auth/login' , {username , password});
         saveSession(data);
     }
 
     async function register(fullName , username , password) {
-        const {data} = await api.post('api/auth/register', {fullName , username , password})
+        const {data} = await api.post('/api/auth/register', {fullName , username , password})
         saveSession(data);
     }
 
