@@ -1,15 +1,29 @@
 import React from 'react'
+import { Routes, Route, Navigate } from 'react-router-dom'
 import Login from './pages/Login'
 import Register from './pages/Register'
-import { Routes , Route, Navigate } from 'react-router-dom'
-
+import Dashboard from './pages/Dashboard'
+import Layout from './components/Layout'
+import { useAuth } from './context/AuthContext'
 
 function App() {
+  const { user, loading } = useAuth()
+
+  if (loading) return <p>Chargement...</p>
+
   return (
     <Routes>
-        <Route path="/" element={<Navigate to="/login" replace />} />
-        <Route path="/login" element={<Login/>}/>
-        <Route path="/register" element={<Register/>}/>
+      {/* Pages protégées : affichées dans le Layout (navbar + contenu) */ }
+      <Route element={user ? <Layout /> : <Navigate to="/login" replace />}>
+        <Route index element={<Dashboard />} />
+        
+      </Route>
+
+      {/* Pages publiques : sans navbar */}
+      <Route path="/login" element={user ? <Navigate to="/" replace /> : <Login />} />
+      <Route path="/register" element={user ? <Navigate to="/" replace /> : <Register />} />
+
+      <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   )
 }

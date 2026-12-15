@@ -1,5 +1,6 @@
 import React, { StrictMode } from 'react'
 import App from './App';
+import './index.css'
 import 'bootstrap/dist/css/bootstrap.min.css';
 import { AuthProvider } from './context/AuthContext';
 import { createRoot } from 'react-dom/client';
