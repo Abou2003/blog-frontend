@@ -1,6 +1,7 @@
 import React from 'react'
 import { Routes, Route, Navigate } from 'react-router-dom'
 import Login from './pages/Login'
+import MyArticles from './pages/MyArticles'
 import Register from './pages/Register'
 import Dashboard from './pages/Dashboard'
 import Layout from './components/Layout'
@@ -14,8 +15,11 @@ function App() {
   return (
     <Routes>
       {/* Pages protégées : affichées dans le Layout (navbar + contenu) */ }
+      
       <Route element={user ? <Layout /> : <Navigate to="/login" replace />}>
-        <Route index element={<Dashboard />} />
+      <Route index element={<Dashboard />} />
+      <Route path="articles" element={<MyArticles />} />
+      
         
       </Route>
 

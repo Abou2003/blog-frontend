@@ -23,7 +23,10 @@ export default function Navbar(){
                     <NavLink to="/" end className={linkClass}>
                         Tableau de bord
                     </NavLink>
-         
+                    <NavLink to="/articles" className={linkClass}>
+                        Mes articles
+                    </NavLink>
+        
                 </div>
                 <div className="flex items-center gap-3">
                 <span className="text-sm text-gray-600">{user?.fullName}</span>
