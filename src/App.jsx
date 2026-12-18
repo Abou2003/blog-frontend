@@ -7,6 +7,8 @@ import Register from './pages/Register'
 import Dashboard from './pages/Dashboard'
 import Layout from './components/Layout'
 import { useAuth } from './context/AuthContext'
+import ArticleDetail from './pages/ArticleDetail'
+
 
 function App() {
   const { user, loading } = useAuth()
@@ -21,6 +23,7 @@ function App() {
       <Route index element={<Dashboard />} />
       <Route path="articles" element={<MyArticles />} />
       <Route path="friends" element={<Friends />} />
+      <Route path="articles/:id" element={<ArticleDetail />} />
       
         
       </Route>

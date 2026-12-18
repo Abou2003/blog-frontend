@@ -2,6 +2,11 @@ import { useEffect, useState } from "react";
 import ArticleForm from "../components/ArticleForm";
 import { createArticle, deleteArticle, getMyArticles, updateArticle } from "../services/articleService";
 import { getErrorMessage } from "../api/axios";
+import { Link } from "react-router-dom";
+import { Pencil, Trash2, FileText } from 'lucide-react'
+import ArticleCard from '../components/ArticleCard'
+import ArticleSkeleton from '../components/ArticleSkeleton'
+import EmptyState from '../components/EmptyState'
 
 export default function MyArticles() {
     const [articles, setArticles] = useState([]);
@@ -55,42 +60,38 @@ export default function MyArticles() {
             {!editing && <ArticleForm onSubmit={handleCreate} />}
 
             {loading ? (
-                <p>Chargement...</p>
-            ) : articles.length === 0 ? (
-                <p className="text-gray-500">Aucun article pour le moment.</p>
+    <div className="space-y-4"><ArticleSkeleton /><ArticleSkeleton /></div>
+) : articles.length === 0 ? (
+    <EmptyState icon={FileText} title="Aucun article pour le moment"
+        text="Écrivez votre premier article avec le formulaire ci-dessus." />
+) : (
+    <ul className="space-y-4">
+        {articles.map(a =>
+            editing?.id === a.id ? (
+                <li key={a.id}>
+                    <ArticleForm initial={editing} onSubmit={handleUpdate} onCancel={() => setEditing(null)} />
+                </li>
             ) : (
-                <ul className="space-y-4">
-                    {articles.map(a => (
-                        <li key={a.id} className="rounded-lg border border-gray-200 bg-white p-4">
-                            {editing?.id === a.id ? (
-                                <ArticleForm
-                                    initial={editing}
-                                    onSubmit={handleUpdate}
-                                    onCancel={() => setEditing(null)}
-                                />
-                            ) : (
-                                <>
-                                    <div className="flex items-start justify-between gap-4">
-                                        <h2 className="font-semibold text-gray-900">{a.title}</h2>
-                                        <span className="rounded-full bg-gray-100 px-2 py-0.5 text-xs text-gray-600">
-                                            {a.visibility === 'PUBLIC' ? 'Public' : 'Privé'}
-                                        </span>
-                                    </div>
-                                    <p className="mt-2 whitespace-pre-line text-sm text-gray-700">{a.content}</p>
-                                    <div className="mt-3 flex gap-2">
-                                        <button onClick={() => setEditing(a)} className="btn-secondary">
-                                            Modifier
-                                        </button>
-                                        <button onClick={() => handleDelete(a.id)} className="btn-secondary">
-                                            Supprimer
-                                        </button>
-                                    </div>
-                                </>
-                            )}
-                        </li>
-                    ))}
-                </ul>
-            )}
+                <li key={a.id}>
+                    <ArticleCard
+                        article={a}
+                        showAuthor={false}
+                        actions={
+                            <>
+                                <button onClick={() => setEditing(a)} className="btn-secondary">
+                                    <Pencil size={14} /> Modifier
+                                </button>
+                                <button onClick={() => handleDelete(a.id)} className="btn-secondary text-rose-600">
+                                    <Trash2 size={14} /> Supprimer
+                                </button>
+                            </>
+                        }
+                    />
+                </li>
+            )
+        )}
+    </ul>
+)}
         </div>
     )
 }
