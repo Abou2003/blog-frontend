@@ -26,6 +26,9 @@ export default function Navbar(){
                     <NavLink to="/articles" className={linkClass}>
                         Mes articles
                     </NavLink>
+                    <NavLink to="/friends" className={linkClass}>
+                        Amis
+                    </NavLink>
         
                 </div>
                 <div className="flex items-center gap-3">

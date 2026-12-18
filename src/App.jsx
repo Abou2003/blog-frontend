@@ -2,6 +2,7 @@ import React from 'react'
 import { Routes, Route, Navigate } from 'react-router-dom'
 import Login from './pages/Login'
 import MyArticles from './pages/MyArticles'
+import Friends from './pages/Friends'
 import Register from './pages/Register'
 import Dashboard from './pages/Dashboard'
 import Layout from './components/Layout'
@@ -19,6 +20,7 @@ function App() {
       <Route element={user ? <Layout /> : <Navigate to="/login" replace />}>
       <Route index element={<Dashboard />} />
       <Route path="articles" element={<MyArticles />} />
+      <Route path="friends" element={<Friends />} />
       
         
       </Route>
